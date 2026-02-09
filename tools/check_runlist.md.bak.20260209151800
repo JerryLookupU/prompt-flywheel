@@ -1,0 +1,40 @@
+# check_runlist.md
+
+目的：快速检查 `/runs/` 下每个 run 目录是否包含“最小必需文件”。
+
+---
+
+## 最小必需文件（小循环）
+- input.md
+- kanban.md
+- output.md
+- reasoning.md
+- critique.md
+
+## 如果 run 触发过大循环（可选检查）
+- proposal.md
+- review.md
+- meta_patch.md
+- delta.md
+- changelog.md
+
+---
+
+## 手工检查步骤（不依赖脚本）
+1. 列出 runs 目录
+2. 对每个 run 检查上述文件是否存在
+3. 如果缺文件：该 run 标记为 incomplete（不要用于回归）
+
+---
+
+## 建议的输出格式（如你写成脚本）
+```yaml
+runs:
+  - id: 0001_demo
+    status: complete
+    missing: []
+  - id: 0002_xxx
+    status: incomplete
+    missing: [critique.md]
+```
+

@@ -1,0 +1,36 @@
+# merge_cases_into_spec.md
+
+目的：把新增 `cases/*.md` 中出现的“稳定规律”抽取成 SPEC 增量（rule_table/checklist/rubric）。
+
+---
+
+## 输入
+- `cases/<domain>/case_*.md`
+- `specs/<domain>/spec.md`
+- 若存在：`notes/permanent/PN-*.md`
+
+## 输出
+- 更新后的 `specs/<domain>/spec.md`
+- 在触发本次合并的 run 下写：
+  - `proposal.md / review.md / meta_patch.md / delta.md / changelog.md`
+- 跑 1-2 个回归 run（推荐复用历史 case）
+
+---
+
+## 抽取方法（建议）
+1) 找“复发失败点”
+- 从多次 `critique.md` 的 issues 中找高频
+- 对应到 spec 中缺失/模糊的地方
+
+2) 写成 rule_table 的最小规则
+- 一条规则只解决一个问题
+- 必须给例子/反例
+
+3) 对应到 checklist 的可验证项
+- 每条 checklist 必须可以被“证据化验证”
+- severity 明确（HIGH/CRITICAL 优先）
+
+4) 更新 rubric（如果评估无法区分好坏）
+- 添加维度或调整权重
+- 强制保留 reasoning_alignment 维度
+

@@ -1,0 +1,26 @@
+# Context Pack — Run 0001 Demo
+
+目的：记录本次 run 实际“装载/引用”的 SPEC 片段与笔记，支持动态路由与可回溯性。
+
+## Included
+- specs:
+  - specs/example_copywriting/spec.md (v0.3)
+    - constraints
+    - deliverable_format
+    - rule_table: R-001~R-008
+    - checklist: C-001~C-007
+- cases:
+  - cases/example_copywriting/case_001.md
+    - proof_points
+    - banned_words
+- notes (permanent):
+  - notes/permanent/PN-0002-proof-points-social-proof.md (写法模板参考)
+
+## Excluded
+- notes (permanent):
+  - PN-0001（架构原则）未直接用于文案生成
+
+## Rationale
+- 该任务需要“社会证明写法”模板，因此装载 PN-0002；
+- 其余永久笔记与任务无关，避免上下文污染。
+

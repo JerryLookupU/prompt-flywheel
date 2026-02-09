@@ -1,0 +1,76 @@
+# START HERE
+
+这是一套“无上下文也能跑”的 Prompt 飞轮仓库。你只需要按文件契约填内容，然后让 Codex 按组模板执行即可。
+
+---
+
+## 第 0 步：选一个 SPEC
+- 选：`/specs/example_copywriting/spec.md`（demo 用）
+- 未来：你可以在 `/specs/` 下新增更多 spec
+
+---
+
+## 第 1 步：创建一个 run 目录
+复制 demo 结构最省事：
+
+- 复制：`/runs/0001_demo/` → `/runs/0002_your_run/`
+- 然后编辑：
+  - `input.md`
+  - `kanban.md`（先用空板模板）
+  - （可选）如果你要进入大循环：准备 `auth.md`（或在 input/WAIT 写“我的密码是: ...”）
+
+---
+
+## 第 2 步：写 input.md
+建议引用一个 case（如果有）：
+- 从：`/cases/example_copywriting/case_001.md` 拷贝“输入区块”
+- 或者直接写你的需求、约束、素材、禁止项
+
+---
+
+## 第 3 步：初始化 kanban.md（空板模板）
+用 `/runs/0001_demo/kanban.md` 顶部的“空板模板”复制一份。
+
+---
+
+## 第 4 步：跑小循环（Group1 → Group2）
+1) 用 **Group1 模板**（`/prompts/_groups/group1_execution.md`）执行：
+- 输入：`spec.md + input.md + kanban.md`
+- 输出：写入
+  - （推荐）`context_pack.md`（记录本次装载的 spec/notes，支持动态路由）
+  - `output.md`
+  - `reasoning.md`
+  - 更新 `kanban.md`
+  - （可选）写入 `notes/inspiration/IN-*.md`
+
+2) 用 **Group2 模板**（`/prompts/_groups/group2_critique.md`）评估：
+- 输入：`spec.md + input.md + output.md + reasoning.md`
+- 输出：`critique.md`（PASS/FAIL + issues + attribution + recommendations）
+
+---
+
+## 第 5 步：如果 FAIL，优先走微调（小循环内）
+- 把缺失信息写在 `kanban.md` 的 WAIT 卡里
+- 或补到 `input.md`
+- 再跑一轮 Group1 → Group2
+
+---
+
+## 第 6 步：从任何节点进入大循环（需要 master）
+当你要改 prompt/spec/规则时：
+
+1) 触发：在 `input.md` 或 `kanban.md` 任意位置写 `@BIGLOOP`
+2) 授权：在 `input.md` 或 WAIT 回复里写：
+   - `我的密码是: <你的密码>`
+3) 跑 Group3（`/prompts/_groups/group3_meta.md`）生成：
+   - `proposal.md` → `review.md` → `meta_patch.md` → `delta.md` → `changelog.md`
+4) 按 `meta_patch.md` 修改 `specs/` 或 `prompts/`（受控资产）
+5) 跑 1-2 个回归 run 验证（建议复用历史 case）
+
+---
+
+## 笔记怎么用（灵感/思维/永久）
+- 运行中想到的东西：写到 `notes/inspiration/`
+- 对问题的结构化分析：写到 `notes/thinking/`
+- 想沉淀成长期规则：走大循环，把内容“晋升”为 `notes/permanent/PN-*.md`，并在 spec 中引用
+

@@ -1,0 +1,20 @@
+# Delta — Run 0001 Demo
+
+## why
+- Group2 在 run 0001 评估中指出：当 case 提供 proof_points 时，SPEC 未规定社会证明是否应优先引用，导致一致性依赖执行者经验（ISSUE-001）。
+
+## impact
+- 新增规则 R-008 与检查项 C-007：
+  - 正向：社会证明更具体、更可验证，减少后续重复提醒
+  - 风险：在部分无数据场景可能让写作者误以为必须量化（已通过“若提供”措辞缓解）
+
+## rollback hint
+- 若回归出现“过度数据化/语气生硬/无数据 case 难以通过”：
+  1) 删除 spec 中 R-008 与 C-007
+  2) 将 spec 版本号回退
+  3) 在 changelog 记录回滚原因
+
+## touched_files
+- specs/example_copywriting/spec.md (version bump + R-008 + C-007)
+- notes/permanent/PN-0002-proof-points-social-proof.md (新增，受控资产)
+

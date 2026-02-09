@@ -1,0 +1,14 @@
+# .auth 说明
+
+本目录用于**仓库级权限控制**（仅用于进入“大循环”与修改受控资产）。
+
+- `master_pass.sha256`：存储 master 密码的 SHA256（禁止明文）
+- 安全提示：SHA256 仍可能被字典攻击。若仓库公开，请使用高强度随机密码并定期轮换。
+
+生成示例（本地执行）：
+- macOS/Linux:
+  - `python - << 'PY'
+import hashlib
+print(hashlib.sha256("YOUR_PASSWORD".encode()).hexdigest())
+PY`
+

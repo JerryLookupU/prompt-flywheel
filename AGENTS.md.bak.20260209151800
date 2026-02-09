@@ -1,0 +1,153 @@
+# Prompt 飞轮仓库组织宪法（AGENTS.md）
+
+> 目标：让 Codex 在“无上下文”条件下仍能**从文件状态继续运行**，并且保持三角解耦（执行/评估/进化）、小循环交付、大循环优化、案例→SPEC 生长。
+
+---
+
+## 0. 真理源与优先级（硬性）
+
+- **真理源**：`/specs/**` 与 `/prompts/**`
+- **记录源**：`/runs/**`（只记录当次发生了什么，**不得当成规则来源**）
+- **知识源**：`/notes/**`（灵感/思维/永久笔记；只有“永久笔记”可被当作长期规则参考）
+
+> 禁止：只在对话里口头说明。**任何输出必须落到文件**。
+
+---
+
+## A) Codex 工作约束（简洁但硬性）
+
+1. 永远以 `specs/` 与 `prompts/` 为真理源；`runs/` 只记录，不当成规则源。
+2. 每次修改 `prompts/` 或 `specs/`（或任何被标记为“受控资产”的永久笔记），必须：
+   - 在对应 run 下写：`delta.md`（why + impact + rollback hint）
+   - 并追加：`changelog.md`
+3. 任何一次执行（Group1/2/3），**所有输入/输出必须写入固定文件槽位**（见下文契约）。
+4. 不允许跨文件“脑补历史”。如果信息缺失：写入 `WAIT` 并把任务卡移到 WAIT。
+
+---
+
+## B) 三组 Prompt Group 边界（不可越权）
+
+### Group1：执行（Execution）
+- ✅ 允许使用看板：`TODO / WAIT / LATER / DONE`（**看板只允许出现在 Group1 Prompt**）
+- ✅ 允许产出业务交付物（写入 `output.md`）
+- ✅ 必须写 `reasoning.md`（显性过程，可评估）
+- ✅ 负责更新 `kanban.md`
+- ✅ 可写灵感笔记（`/notes/inspiration/`）与少量思维笔记（`/notes/thinking/`）
+- ❌ 禁止改 `specs/`、`prompts/`（除非进入大循环且满足 master 权限，由 Group3 执行变更）
+
+### Group2：评估（Critique）
+- ❌ 严禁生成业务交付内容（不写文案、不写代码、不补全交付物）
+- ✅ 只做诊断/归因/建议方向：输出 `critique.md`
+- ✅ 允许写“诊断型思维笔记”（可选，写入 `/notes/thinking/`，不得包含业务交付文本）
+- ❌ 禁止改 `specs/` / `prompts/`
+
+### Group3：进化（Meta / Evolution）
+- ✅ 只改 **prompt/spec/流程规则/受控永久笔记**
+- ✅ 必须走 `proposal → review → apply`，并在 run 下写：
+  - `proposal.md`（要改什么/为什么/收益/边界/回滚）
+  - `review.md`（风险/遗漏/副作用）
+  - `meta_patch.md`（具体修改动作清单）
+  - `delta.md`（差量说明：why + impact + rollback hint）
+  - `changelog.md`（变更日志追加）
+- ❌ 不直接产出业务交付物（不写 `output.md`）
+
+---
+
+## C) 小循环（业务交付循环）固定步骤与文件契约
+
+### 输入（必须齐全）
+- `spec.md`（来自某个 `/specs/<spec_name>/spec.md`）
+- `/runs/<run_id>/input.md`
+- `/runs/<run_id>/kanban.md`
+
+### 执行（Group1）输出
+- `/runs/<run_id>/output.md`：业务交付物
+- `/runs/<run_id>/reasoning.md`：显性过程（遵循 spec 的 rule_table/checklist）
+- `/runs/<run_id>/kanban.md`：更新后的看板（含状态迁移）
+- 可选：`/notes/inspiration/IN-*.md`
+
+### 评估（Group2）输出
+- `/runs/<run_id>/critique.md`：
+  - PASS/FAIL
+  - issues（含 evidence）
+  - attribution（问题归因）
+  - recommendations（方向性建议）
+
+### 分流（必走）
+- PASS：小循环结束（归档 run）
+- FAIL：先走**微调路径**（仅补信息/调整看板/澄清输入），重跑 Group1+Group2  
+  若出现 **复发性问题** 或 **spec/prompt 缺陷** → 进入大循环
+
+---
+
+## D) 大循环（优化循环，OpenSpec 风格）
+
+> 大循环可以从小循环的**任何环节**被触发，但必须满足权限规则（见“Master 权限”）。
+
+### 1) propose
+- 产出：`/runs/<run_id>/proposal.md`
+- 必须写清：要改什么/为什么/预期收益/边界/回滚（rollback hint）
+
+### 2) review
+- 产出：`/runs/<run_id>/review.md`
+- 关注：风险、遗漏、副作用、兼容性、回归范围
+
+### 3) apply
+- 产出：`/runs/<run_id>/meta_patch.md`（具体修改动作清单）
+- 同步修改受控资产：`/specs/**`、`/prompts/**`、必要时 `/notes/permanent/**`
+- 产出：`/runs/<run_id>/delta.md`（why + impact + rollback hint）
+- 产出：`/runs/<run_id>/changelog.md`（追加）
+
+### 4) archive
+- 将本次提案与变更作为“可追溯事件”留在 `/runs/<run_id>/`
+
+---
+
+## E) 模板迭代（案例→SPEC 生长）子循环
+
+- 当新增 `cases/*.md` 后：
+  1. 抽取：`rule_table / checklist / rubric` 的增量
+  2. 更新对应 `spec.md`
+  3. 必须跑 1-2 个回归 demo run（对比是否变好/变坏）
+
+---
+
+## Master 权限与大循环触发（强制）
+
+### 关键词触发
+- `@BIGLOOP`：请求进入一轮大循环
+- `我的密码是: <password>`：尝试进入 master 模式（仅当前 run 生效）
+
+### 受控密码文件（仓库级）
+- `/.auth/master_pass.sha256`：仅存 SHA256 值（禁止明文）
+
+### 运行态权限文件（run 级）
+- `/runs/<run_id>/auth.md`：记录 mode=user/master 与校验证据
+- `/runs/<run_id>/trigger.md`：记录 BIG_LOOP 触发来源（文件/卡片/关键词）
+
+### 进入大循环的硬条件（两者缺一不可）
+1. `auth.md` 中 `mode == master` 且 `verified == true`
+2. `trigger.md` 中 `trigger_type == BIG_LOOP` 且 `allowed == true`
+
+> 无 master 权限时，Group3 必须拒绝执行变更：仍写 `proposal.md`（status=DENIED）说明如何开启。
+
+---
+
+## 笔记系统（Zettelkasten + 费曼 + BEE）
+
+### 三类笔记
+- **灵感笔记**（Inspiration / Fleeting）：快速捕获，不求完整  
+  位置：`/notes/inspiration/IN-*.md`
+- **思维笔记**（Thinking / Working）：推理、对比、结构化分析  
+  位置：`/notes/thinking/TN-*.md`
+- **永久笔记**（Permanent）：原子化、可链接、可复用、可被引用进 SPEC/Prompt  
+  位置：`/notes/permanent/PN-*.md`（受控资产：修改需走大循环 + master）
+
+### 费曼 + BEE 融合规范（用于永久笔记）
+- 费曼：用“小白能懂”的语言讲清 + 指出知识漏洞
+- BEE（本仓库定义）：**Breakdown → Explain → Examples → Evaluate**
+  - Breakdown：拆成最小可复用观点
+  - Explain：费曼式解释
+  - Examples：例子/反例（与 spec 的 rule_table 对齐）
+  - Evaluate：自测题/验证方法（与 checklist/rubric 对齐）
+

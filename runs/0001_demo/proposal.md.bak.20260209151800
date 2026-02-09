@@ -1,0 +1,27 @@
+status: PROPOSED
+change_scope: spec_only
+
+title: "补充社会证明的素材优先级规则（proof_points 优先）"
+
+why:
+  - evidence:
+      run: "0001_demo"
+      critique_issue: "ISSUE-001"
+    statement: "当 case 提供 proof_points 时，当前 SPEC 未规定是否必须/优先引用，导致执行一致性依赖个体经验。"
+
+expected_impact:
+  - "提高社会证明段落的具体性与一致性（benefit_specificity 上限更高）"
+  - "降低未来 runs 中的反复提醒成本"
+
+boundaries:
+  - "不改变 deliverable_format 的段落数量"
+  - "不引入强制量化（仍允许无数据时使用用户反馈）"
+  - "不修改 Group1/2/3 的边界规则"
+
+rollback_hint:
+  - "若回归发现导致文案过度数据化或不适用无数据场景：删除新增 rule/check 并将 spec 版本回退。"
+
+regression_plan:
+  - "回放 case_001：检查社会证明是否稳定引用 18% 并保持保守口径"
+  - "新增一个无 proof_points 的 case（未来）：验证仍能 PASS"
+

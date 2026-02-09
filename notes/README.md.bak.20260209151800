@@ -1,0 +1,42 @@
+# notes
+
+本仓库采用 Zettelkasten 思路，并结合“费曼 + BEE”让知识可复用、可验证、可链接。
+
+目录：
+- `notes/inspiration/`：灵感笔记（IN）——快、碎、轻
+- `notes/thinking/`：思维笔记（TN）——推理、比较、结构化
+- `notes/permanent/`：永久笔记（PN）——原子化、可引用、受控资产
+
+---
+
+## 命名约定
+- IN：`IN-YYYYMMDD-<run_id>-<slug>.md`
+- TN：`TN-YYYYMMDD-<topic>.md`
+- PN：`PN-0001-<topic>.md`（建议递增编号）
+
+---
+
+## 笔记最小 schema（建议用 YAML 头）
+```yaml
+id: IN-20260209-0001_demo-copy-cta
+type: inspiration | thinking | permanent
+status: inbox | active | approved
+created_at: 2026-02-09T12:00:00Z
+source:
+  kind: run | case | external
+  ref: runs/0001_demo/
+links:
+  - specs/example_copywriting/spec.md
+tags: [zettelkasten, feynman, bee]
+```
+
+---
+
+## 永久笔记（PN）的 Feynman + BEE 结构
+- Breakdown：一句话可复用规则（原子化）
+- Explain：费曼式解释（面向小白）
+- Examples：例子 + 反例（越具体越好）
+- Evaluate：自测题 / 验证方法（能落到 checklist/rubric）
+
+> PN 是受控资产：新增/修改必须走大循环（master）并写 delta/changelog。
+

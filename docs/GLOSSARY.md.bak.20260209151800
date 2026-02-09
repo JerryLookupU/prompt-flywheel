@@ -1,0 +1,19 @@
+# GLOSSARY
+
+- **小循环（Small Loop）**：以交付为目标的闭环：Group1 执行 → Group2 评估 → PASS/FAIL 分流。
+- **大循环（Big Loop）**：以系统优化为目标的闭环：proposal → review → apply（OpenSpec 风格），用于改 prompt/spec/规则。
+- **三角解耦**：执行（Group1）/评估（Group2）/进化（Group3）严格分工，降低自嗨与污染。
+- **看板（Kanban）**：仅 Group1 使用的任务编排状态机（TODO/WAIT/LATER/DONE）。
+- **MVP path**：最小可交付路径。优先完成能让交付“可用”的最少任务集合。
+- **rule_table**：SPEC 中的规则表（rule_id + 描述 + 适用范围 + 例子/反例）。
+- **checklist**：SPEC 中的检查清单（id + check + severity + verify 方法）。
+- **rubric / evaluation_rubric**：评分与通过标准（含 PASS 阈值）。
+- **case**：真实输入样例（含约束与期望），用于训练/回归。
+- **golden case**：代表性“标杆 case”，用于对比回归结果（变更前后对照）。
+- **IN（灵感笔记）**：快速捕获的碎片想法（不求完整）。
+- **TN（思维笔记）**：结构化推理笔记（连接多个概念/案例/规则）。
+- **PN（永久笔记）**：可长期复用的原子知识（受控资产，修改需 master + 大循环）。
+- **费曼学习法**：用教学式输出倒逼理解，发现漏洞并简化解释（核心：能讲清楚才算懂）。
+- **BEE（本仓库定义）**：Breakdown → Explain → Examples → Evaluate（拆解→解释→例子/反例→验证）。
+- **动态路由（dynamic routing）**：每次 run 只装载必要的 spec/notes 片段，避免上下文污染（通过 context_pack 记录）。
+

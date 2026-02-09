@@ -1,0 +1,12 @@
+status: REVIEWED
+reviewer_notes:
+  - risk: "过度强调数据，导致语气变硬或不适用于无数据输入"
+    mitigation: "规则写成“优先引用（若存在）”，并要求保守口径 + 可选替代"
+  - risk: "执行时伪造数据"
+    mitigation: "checklist 增加：不得编造未提供的数据点"
+  - omission: "需要明确引用方式（例如：小范围内测/自报+记录混合）"
+    action: "在 examples/counterexamples 中给出模板句"
+
+compatibility:
+  - "对旧 case：若无 proof_points，不受影响（仍可用用户反馈）"
+

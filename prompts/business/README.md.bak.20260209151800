@@ -1,0 +1,13 @@
+# prompts/business
+
+这里放“业务域 Prompt”（例如：产品文案、客服、代码修复、数据分析等）。
+
+规则：
+- 业务 Prompt 只描述业务域特化要求，不要重复 Group1/2/3 的通用流程。
+- 业务 Prompt 的变更属于“受控资产”，应在 run 的大循环中记录 delta + changelog。
+
+推荐结构：
+- prompts/business/<domain>/prompt.md
+- specs/<domain>/spec.md
+- cases/<domain>/case_*.md
+

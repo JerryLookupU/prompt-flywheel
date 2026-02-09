@@ -1,0 +1,131 @@
+# WORKFLOWS
+
+本文用“文本图”画出三套状态机：小循环 / 大循环 / 模板迭代（cases→spec→regression），并附带笔记系统的生命周期。
+
+---
+
+## 1) 小循环状态机（业务交付）
+
+```
+[Start]
+  |
+  v
+[Prepare Inputs]
+  - spec.md
+  - input.md
+  - kanban.md (empty or existing)
+  |
+  v
+[Group1 Execute]
+  - output.md
+  - reasoning.md
+  - kanban.md updated
+  - (optional) notes/inspiration
+  |
+  v
+[Group2 Critique]
+  - critique.md (PASS/FAIL + issues + attribution)
+  |
+  +-------------------+
+  |                   |
+  v                   v
+[PASS]            [FAIL]
+  |                   |
+  v                   v
+[Archive run]   [Micro-tune in small loop]
+                    - fill WAIT
+                    - adjust kanban / input
+                    - rerun Group1+Group2
+                    |
+                    v
+              [Escalate? (recurring/spec_gap)]
+                    |
+                    v
+             (optional) enter Big Loop
+```
+
+---
+
+## 2) 大循环状态机（OpenSpec）
+
+> 注意：进入大循环需要 master 模式 + `@BIGLOOP` 触发。
+
+```
+[Trigger @BIGLOOP anywhere]
+  |
+  v
+[Auth check]
+  - runs/<id>/auth.md mode==master?
+  - runs/<id>/trigger.md allowed==true?
+  |
+  +------------------+
+  |                  |
+  v                  v
+[DENIED]         [ALLOWED]
+  |                  |
+  v                  v
+proposal.md       proposal.md
+  |                  |
+  v                  v
+(review)          review.md
+  |                  |
+  v                  v
+(stop)            meta_patch.md
+                     |
+                     v
+                 apply changes
+                 - specs/
+                 - prompts/
+                 - notes/permanent (controlled)
+                     |
+                     v
+                 delta.md + changelog.md
+                     |
+                     v
+                 regression runs (1-2)
+```
+
+---
+
+## 3) 模板迭代子循环（cases → spec → regression）
+
+```
+New case added (cases/*.md)
+  |
+  v
+Extract -> rule_table/checklist/rubric deltas
+  |
+  v
+Update spec.md
+  |
+  v
+Run 1-2 regression runs (replay old cases)
+  |
+  v
+If worse -> rollback using delta.md hints
+If better -> keep + record changelog
+```
+
+---
+
+## 4) 笔记生命周期（Zettelkasten + 费曼 + BEE）
+
+```
+IN (灵感笔记 / fleeting)
+  |
+  v
+TN (思维笔记 / working)
+  |
+  v
+PN (永久笔记 / permanent, controlled)
+  |
+  v
+Citable into SPEC/Prompt
+  - referenced in spec.md / prompts
+  - validated by regression runs
+```
+
+- IN：快速捕获、允许混乱
+- TN：结构化推理、连接多个 IN/案例/规则
+- PN：原子化、可链接、带例子/反例、带验证方式（Feynman + BEE）
+

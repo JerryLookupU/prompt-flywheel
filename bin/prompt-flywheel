@@ -1,0 +1,70 @@
+#!/bin/bash
+# prompt-flywheel - b3ehive-style entrypoint for governance automation
+
+set -euo pipefail
+
+readonly ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+readonly PY="${PYTHON:-python}"
+
+# Colors
+readonly RED='\033[0;31m'
+readonly GREEN='\033[0;32m'
+readonly YELLOW='\033[1;33m'
+readonly BLUE='\033[0;34m'
+readonly NC='\033[0m'
+
+log_info() { echo -e "${BLUE}[prompt-flywheel]${NC} $1"; }
+log_success() { echo -e "${GREEN}[prompt-flywheel]${NC} $1"; }
+log_warn() { echo -e "${YELLOW}[prompt-flywheel]${NC} $1"; }
+log_error() { echo -e "${RED}[prompt-flywheel]${NC} $1"; }
+
+usage() {
+  cat <<'EOF'
+prompt-flywheel - governance automation for a file-based prompt flywheel
+
+Usage:
+  prompt-flywheel check
+  prompt-flywheel check-run <run_id>
+  prompt-flywheel scan-run <run_id> [--patch-kanban]
+  prompt-flywheel init-run <run_id> [--from <template_run_id>]
+  prompt-flywheel clean-bak [--apply]
+
+Examples:
+  prompt-flywheel check
+  prompt-flywheel scan-run 0003_your_run --patch-kanban
+  prompt-flywheel check-run 0001_demo
+EOF
+}
+
+main() {
+  local cmd="${1:-}"
+  if [[ -z "$cmd" || "$cmd" == "-h" || "$cmd" == "--help" ]]; then
+    usage
+    exit 0
+  fi
+
+  shift || true
+
+  case "$cmd" in
+    check|check-run|scan-run|init-run|clean-bak)
+      ;;
+    *)
+      log_error "Unknown command: $cmd"
+      echo ""
+      usage
+      exit 2
+      ;;
+  esac
+
+  if ! command -v "$PY" >/dev/null 2>&1; then
+    log_error "Python not found. Set PYTHON=/path/to/python or install python."
+    exit 1
+  fi
+
+  log_info "root: $ROOT_DIR"
+  "$PY" "${ROOT_DIR}/scripts/pf.py" "$cmd" "$@"
+  log_success "done"
+}
+
+main "$@"
+

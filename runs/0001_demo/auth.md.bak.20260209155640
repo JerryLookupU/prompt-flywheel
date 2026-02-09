@@ -1,0 +1,9 @@
+mode: master
+verified: true
+verified_by: password_phrase
+verified_at: 2026-02-09T00:00:00Z
+evidence:
+  - file: runs/0001_demo/input.md
+    line: "我的密码是: demo_master_0000"
+notes: |
+  master 模式仅对当前 run 生效。

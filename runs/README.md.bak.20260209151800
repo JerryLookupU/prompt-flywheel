@@ -1,0 +1,32 @@
+# runs
+
+`/runs/` 记录每一次运行（run）的输入/输出/评估/进化痕迹。
+
+## 命名建议
+- `0001_demo`
+- `0002_<topic>`
+- `0003_<date>_<topic>`
+
+## 最小必需文件（小循环）
+- input.md
+- kanban.md
+- output.md
+- reasoning.md
+- critique.md
+
+## 如果触发大循环（可选）
+- auth.md（若使用 master）
+- trigger.md（若 @BIGLOOP）
+- proposal.md
+- review.md
+- meta_patch.md
+- delta.md
+- changelog.md
+
+## 记录原则
+- run 是“发生过什么”的记录
+- 不把 run 当规则源（规则在 specs/ 与 prompts/）
+
+
+## 推荐文件（可回溯/动态路由）
+- context_pack.md

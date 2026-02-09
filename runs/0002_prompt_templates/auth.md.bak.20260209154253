@@ -1,0 +1,5 @@
+mode: user\nverified: false\nverified_by: password_phrase\nverified_at: 2026-02-09T07:41:00Z\nevidence:\n  - file: runs/0002_prompt_templates/input.md:20\n  line: "我的密码是: demo_master_0000"
+  - file: runs/0002_prompt_templates/reasoning.md:21\n  line: "- 英文版保留固定关键词 `@BIGLOOP` 与 `我的密码是:`：保证触发/授权机制跨语言一致。"
+  - file: runs/0002_prompt_templates/review.md:8\n  line: "mitigation: "逐段对照翻译；保留固定触发短语 `@BIGLOOP` 与 `我的密码是:`""
+notes: |
+  master 模式仅对当前 run 生效。

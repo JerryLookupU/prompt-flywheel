@@ -1,0 +1,27 @@
+# Meta Patch — Apply Plan (Run 0001 Demo)
+
+目标：仅修改 SPEC（spec_only），让“社会证明”在有 proof_points 时优先引用，并避免编造数据。
+
+## Patch Actions
+
+1) Edit: `specs/example_copywriting/spec.md`
+   - Bump version: v0.2 → v0.3
+   - rule_table:
+     - Add R-008: 有 proof_points 时，社会证明优先引用并注明口径（保守表述）
+   - checklist:
+     - Add C-007: 不得编造未提供的数字/机构背书；引用数据必须来自输入 proof_points
+
+2) (Optional) Add: `notes/permanent/PN-0002-proof-points-social-proof.md`
+   - 作为可复用写法模板（Feynman + BEE），供后续 spec 引用
+
+## Exact Edits (copy-ready)
+
+### A) Add rule R-008 to rule_table
+| R-008 | 若输入提供 proof_points，则社会证明段落应优先引用（并注明口径/样本/来源类型），保持保守措辞 | 社会证明 | “小范围内测（50人）中，14天后平均每日专注时长提升约18%（自报+记录混合）” | “多数人提升200%（无来源）” |
+
+### B) Add checklist C-007
+- id: C-007
+  check: "社会证明是否仅使用输入提供的 proof_points，且未编造数字/权威背书"
+  severity: CRITICAL
+  how_to_verify: "逐字核对 output 的数字/背书是否在 input/case 中出现；若不存在则 FAIL"
+

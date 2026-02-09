@@ -1,0 +1,16 @@
+# tools
+
+这里放“工具/脚本/规范化操作说明”。
+
+本仓库默认你可能用：
+- 人工执行（复制粘贴）
+- 或让 Codex / agent 按 markdown 工具说明执行
+
+当前工具说明：
+- `check_runlist.md`：检查 run 目录是否齐全、命名是否合规
+- `merge_cases_into_spec.md`：从 cases 抽取规则/检查项，合并进 spec
+
+可选扩展（你可以后续加）：
+- 从 notes/permanent 自动生成 spec 引用索引
+- 从 critique 汇总复发问题 topN
+
